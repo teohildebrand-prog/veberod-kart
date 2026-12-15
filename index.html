@@ -49,6 +49,7 @@
   <button id="camBtn" aria-label="Byt kamera" title="Byt kamera">KAM</button>
   <div id="flash"><span id="flashtxt"></span></div>
   <div id="toast"></div>
+  <div id="fuskBadge" class="plate" hidden>FUSK</div>
   <div id="perfekt">PERFEKT!</div>
   <div id="keys">
     <b>WASD</b> KÖR &nbsp; <b>MELLANSLAG</b> SLADD<br>
@@ -120,6 +121,19 @@
       <button class="alt" id="btnSetPad">KONTROLLER</button>
     </div>
     <div class="mrow actbar"><button class="go sec" id="btnSetBack">TILLBAKA</button></div>
+  </div>
+</div>
+
+<div class="sheet hide" id="fusk">
+  <div class="sheet-in fusk-in">
+    <h1>FUSKKODER</h1>
+    <h2 id="fuskSub">INGET FUSK PÅ</h2>
+    <div id="fuskList"></div>
+    <div class="mrow">
+      <button class="alt" id="btnFuskAll">LÅS UPP ALLT</button>
+      <button class="alt" id="btnFuskOff">STÄNG AV ALLT FUSK</button>
+    </div>
+    <div class="mrow actbar"><button class="go" id="btnFuskBack">KLAR</button></div>
   </div>
 </div>
 
@@ -499,6 +513,7 @@
 <script src="js/49-race-flow.js"></script>
 <script src="js/50-debug-menu.js"></script>
 <script src="js/51-sandlada.js"></script>
+<script src="js/51-fuskkoder.js"></script>
 <script src="js/52-aero-bokeh.js"></script>
 <script src="js/53-gamepad.js"></script>
 <script src="js/54-stage-art.js"></script>

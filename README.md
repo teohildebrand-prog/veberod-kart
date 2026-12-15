@@ -75,6 +75,13 @@ F1 (or § / `) opens the debug menu: track, driver, light, teleport, cheats,
 items, AI, FPS/physics readouts, time scale. SANDLÅDA on the main menu is
 free roam: any track, no AI, no laps or clock, a full tank.
 
+FUSKKODER is a hidden cheat sheet for fun: on the start menu type BODIL, or
+tap the VEBERÖD KART title five times fast on a phone. Giant, tiny and flat
+karts, moon gravity, endless petrol, rocket speed, super drifts, snail bots,
+signature-only boxes, a disco sky, potato pixels and LÅS UPP ALLT. The toggles
+stay on between visits, a FUSK badge shows while any is on, and racing cheats
+keep time-trial ghosts and best times from being saved.
+
 ## Layout
 
 ```
@@ -95,6 +102,7 @@ tools/promenad_test.py      headless test: Bodils promenad, its hazards, the TV,
 tools/idalaskolan_test.py   headless test: Idalaskolan, its indoor sections, the gym ball, Victor and Carl's lines, the bell
 tools/lomma_test.py         headless test: Lomma Beach, its sectors and sand, the beach ball, the speaker's lines, the postcard
 tools/crop_circles_test.py  headless test: Gröna gubben's SÄDESCIRKLARNA, the saucer, the spin round, who gets through, the AI
+tools/fusk_test.py          headless test: the hidden FUSKKODER sheet, its way in on keyboard and phone, every cheat
 tools/targetless_test.py    headless test: every item can be spent with nobody to aim at; the AI catch-up pace
 tools/band_audit.py         headless audit: how close the field stays to the player, catch-up on and off
 tools/feel_test.py          headless test: camera shake, the turbo's view kick, the body's knocks on landing and walls

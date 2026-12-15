@@ -3,7 +3,7 @@
 
     pip install playwright && python3 tools/menu_fit_test.py
 
-Opens the name entry, main menu, how-to, settings, cup setup, picnic pass, stage select, driver
+Opens the name entry, main menu, how-to, settings, the hidden cheat sheet, cup setup, picnic pass, stage select, driver
 select (both phone steps: driver, then vehicle) and pause menu on four phone screens (landscape, landscape with the
 browser toolbar showing, a small landscape phone and portrait). Fails if a
 menu's main action is off screen, the stage roster isn't one
@@ -79,6 +79,7 @@ def main():
             check('start')
             click('btnHow'); check('howto'); click('btnHowBack')
             click('btnSettings'); check('settings'); click('btnSetBack')
+            page.evaluate('openFusk()'); check('fusk'); click('btnFuskBack')
             click('btnCup'); check('cupsetup'); click('btnCupBack')
             click('btnAlbum'); check('album'); click('btnAlbumBack')
             click('btnStart'); check('stages')

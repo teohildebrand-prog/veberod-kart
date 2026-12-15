@@ -67,7 +67,7 @@ function ttLap(lt){
       setTimeout(()=>{toast('SPEGELVÄND '+stage.name+' UPPLÅST!');ping(520,1300,.25);},1600);}
   }
   const G=SAVE.ghosts[id];
-  if(flying&&(!G||lt<G.t)&&player.ghostBuf&&player.ghostBuf.length>8){
+  if(flying&&fuskRecords()&&(!G||lt<G.t)&&player.ghostBuf&&player.ghostBuf.length>8){
     SAVE.ghosts[id]={t:lt,s:player.ghostBuf.slice()};writeSave();}
   toast(msg);
 }

@@ -16,6 +16,7 @@ function resize(){
   const a=Math.max(innerWidth,1)/Math.max(innerHeight,1);
   let h=Math.round(Math.sqrt(BUDGET/a)), w=Math.round(h*a);
   h=clamp(h,150,420); w=clamp(w,150,560);
+  if(SAVE.fusk&&SAVE.fusk.potatis){w=Math.round(w/4);h=Math.round(h/4);}   /* POTATISLÄGE */
   RES.set(w,h);
   renderer.setSize(w,h,false);
   camera.aspect=a;camera.updateProjectionMatrix();

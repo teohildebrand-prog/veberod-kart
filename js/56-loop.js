@@ -65,6 +65,7 @@ function frame(now){
   drawRivalTag();
   drawGhosts();
   stepParticles(dt);updateCamera(dt);drawHUD(dt);drawMap();audioUpdate();musicUpdate();
+  fuskFrame(dt);
   if(MIRROR)mirrorCam();
   if(sheetStages.classList.contains('hide'))renderer.render(scene,camera);   /* the stage picker covers the world */
 }
