@@ -22,7 +22,7 @@ function resetRace(){
   placeOnGrid();
   placeHomeBanners();                                      /* before setMirror, so its text is flipped back */
   setMirror(CUP?!!CUP.mirror:(!TT&&mirrorSel&&!!SAVE.unlock['mirror_'+stage.id]));
-  sigMode=!TT&&(CUP?!!CUP.sig:sigModeSel);
+  sigMode=!TT&&(fuskOn('sig')||(CUP?!!CUP.sig:sigModeSel));   /* BARA SIGNATUR */
   previewOn=false;setPause(false);
   raceTime=0;COUNTDOWN=FREE?0.6:3.6;countdown=COUNTDOWN;settleT=0;lastBeep=-1;camInit=false;shake=0;state='grid';
   hideSheets();document.body.classList.toggle('free',FREE);
@@ -82,7 +82,7 @@ function doneButtons(mode){
 /** the single-race record per stage, normal and mirrored kept apart, shown on the stage picker */
 function saveBest(){
   const key=stage.id+(MIRROR?'_m':''),B=SAVE.best[key]||{t:Infinity,lap:Infinity};
-  SAVE.best[key]={t:Math.min(B.t,player.total),lap:Math.min(B.lap,player.best==null?Infinity:player.best)};
+  if(fuskRecords())SAVE.best[key]={t:Math.min(B.t,player.total),lap:Math.min(B.lap,player.best==null?Infinity:player.best)};
   writeSave();
 }
 function showTTDone(){

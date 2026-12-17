@@ -98,7 +98,7 @@ function drive(k,dt,ctl){
       k.drift=0;k.charge=0;k.dstage=0;
     }
     if(k.drift!==0){
-      k.charge+=dt*(Math.abs(side)>4?1.25:0.6);
+      k.charge+=dt*(Math.abs(side)>4?1.25:0.6)*fuskCharge(k);   /* SUPERSLADD */
       const st=k.charge>1.45?2:(k.charge>0.55?1:0);     /* blue stage, then amber */
       if(st>k.dstage&&k===player)ping(st===2?760:540,st===2?1160:820,.07);
       k.dstage=st;
@@ -108,7 +108,7 @@ function drive(k,dt,ctl){
   /* gräddfil and up shrug off the verge; skånsk grädde also pulls harder and goes faster */
   const cream=k.boost>0?k.boostLvl:0, offR=cream>=2?Math.max(k.offRoad,0.88):k.offRoad;
   side*=Math.exp(-(k.air?0.35:(k.drift!==0?2.1:(k.slow>0?3.2:(onRoad?k.gripOn*(surf?surf.grip(offR):1):4.2))))*(k.slick>0?0.3:1)*sigGrip(k)*dt);
-  const top=sigTop(k)*k.maxSpeed*(k.pace||1)*(onRoad?(surf?surf.top(offR):1):offR)*(k.boost>0?k.boostMul*(cream>=3?1.14:1):1)*(k.launch>0?HOOK.top:1)*(k.slow>0?0.5:1)*(k.spun>0?0.35:1)*(dry?0.30:1);
+  const top=sigTop(k)*fuskTop(k)*k.maxSpeed*(k.pace||1)*(onRoad?(surf?surf.top(offR):1):offR)*(k.boost>0?k.boostMul*(cream>=3?1.14:1):1)*(k.launch>0?HOOK.top:1)*(k.slow>0?0.5:1)*(k.spun>0?0.35:1)*(dry?0.30:1);
   if(!k.air){
     const torque=1+0.35*clamp(1-sp/k.maxSpeed,0,1);  /* short gears down low */
     fwd+=thr*(k.boost>0?k.power+(cream>=3?34:21):k.power)*(k.pace||1)*torque*(onRoad||cream>=2?1:0.6)*(k.slow>0?0.55:1)*dt;
@@ -157,7 +157,7 @@ function drive(k,dt,ctl){
   }
 
   const gy=groundK(k,k.x,k.z);
-  k.vy-=(k.glide&&k.vy<0?GLIDE:34)*dt;              /* Kapten Mås glides down */
+  k.vy-=(k.glide&&k.vy<0?GLIDE:34)*fuskGrav()*dt;   /* Kapten Mås glides down; MÅNGRAVITATION */
   k.y+=k.vy*dt;
   if(k.y<=gy||(k.court&&k.y-gy<0.6&&k.vy<=0)){           /* a forecourt is flat concrete: no hopping past the pumps */
     if(k.air&&k.vy<-8){                              /* touchdown */
