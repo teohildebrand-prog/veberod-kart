@@ -190,6 +190,29 @@ def west_cups(page):
            'both west paints unlocked')
 
 
+def winner_cup(page):
+    # a fresh save: the Winner Cup is open from the start, four rounds, Sälla-San waits at the end
+    expect(page.evaluate("cupOpen(cupDef({cup:'winner'}))"), 'Skåne 99999!! Winner Cup open from the start')
+    rounds = ['karnan', 'kullaberg', 'ystad', 'soderslatt']
+    start_cup(page, 'winner')
+    s = page.evaluate(STATE)
+    expect(s['rounds'] == rounds and s['list'] == rounds, f'winner: {", ".join(rounds)} in menu and stage select')
+    expect('RUNDA 1 AV 4' in s['brief'] and s['resume'].endswith('1/4'), 'winner briefing and resume')
+    expect(page.evaluate("CHAMPS.salla.name") in page.evaluate("document.getElementById('briefBody').textContent").upper(),
+           'Sälla-San is the champion from round 1')
+    expect(not page.evaluate("charOpen(CHARS.findIndex(c=>c.id==='salla'))"), 'Sälla-San locked before the cup is won')
+    for n in range(4):
+        r = page.evaluate(RACE)
+        expect(r['gained'] == 10 and r['round'] == n + 1, f'round {n + 1} scores once')
+    u = page.evaluate("SAVE.cup.unlocked")
+    expect(r['done'] and page.evaluate("!!SAVE.unlock.win_winner") and page.evaluate('SAVE.cup.newDriver') == 'salla',
+           f'winning the Winner Cup unlocks Sälla-San: {u}')
+    expect(page.evaluate("charOpen(CHARS.findIndex(c=>c.id==='salla'))"), 'Sälla-San is playable')
+    expect(page.evaluate("PAINTS.filter(p=>p.unlock==='win_winner').length>0&&PARTS.some(p=>p.unlock==='win_winner')"),
+           'the Winner Cup has its own paint and part')
+    expect(not any('FINALEN' in x for x in u), 'the Winner Cup does not invite you to Finalen')
+
+
 def every_cup(page):
     longest = page.evaluate('Math.max(...CUPS.map(C => C.rounds.length))')
     expect(longest <= 4, f'no cup has more than four rounds (longest {longest})')
@@ -211,6 +234,7 @@ def main():
         run(browser, url, save(None, WON), new_sommar)
         run(browser, url, save(None, WON), every_cup)
         run(browser, url, save(None, {}), west_cups)
+        run(browser, url, save(None, {}), winner_cup)
         browser.close()
     httpd.shutdown()
     if expect.failed:

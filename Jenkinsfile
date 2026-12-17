@@ -55,6 +55,11 @@ pipeline {
         sh 'python3 tools/sibylla_meny_test.py'
       }
     }
+    stage('Winner Cup test') {
+      steps {
+        sh 'python3 tools/winner_test.py'
+      }
+    }
     stage('Targetless item test') {
       steps {
         sh 'python3 tools/targetless_test.py'
@@ -142,6 +147,6 @@ pipeline {
     }
   }
   post {
-    always { archiveArtifacts artifacts: 'fuel-audit.json,band-audit.json,smoke.png,sig-*.png,beans-*.png,west-*.png,weiron-*.png,meny-*.png,bodil-*.png,boss-*.png,crop-*.png,banner-*.png,idalaskolan-*.png,lomma-*.png,fusk-*.png', allowEmptyArchive: true }
+    always { archiveArtifacts artifacts: 'fuel-audit.json,band-audit.json,smoke.png,sig-*.png,beans-*.png,west-*.png,weiron-*.png,meny-*.png,bodil-*.png,boss-*.png,crop-*.png,banner-*.png,idalaskolan-*.png,lomma-*.png,fusk-*.png,winner-*.png', allowEmptyArchive: true }
   }
 }

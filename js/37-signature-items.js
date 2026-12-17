@@ -582,7 +582,7 @@ function freezeTime(k){
 
 /* ── shared: what physics reads, the timers, the drawing, the clean-up ── */
 const sigTop=k=>(k.tow>0?TOW.top:1)*(k.towed>0?TOW.drag:1)*(k.bike>0?BIKE.top:1)*(k.onPlan?PLAN.top:1)*
-  (k.pulled>0?LIC.top:1)*(k.mates>0?MATES.top:1)*(k.mucky>0?muckTop(k):1)*(k.ai&&k.blind>0?TIFO.top:1)*westTop(k)*mixTop(k)*bossTop(k)*menuTop(k);   /* the west's own: 37-west-items.js; cement: 37-cementblandaren.js; champions: 37-boss-items.js; Sibylla: 37-sibylla-meny.js */
+  (k.pulled>0?LIC.top:1)*(k.mates>0?MATES.top:1)*(k.mucky>0?muckTop(k):1)*(k.ai&&k.blind>0?TIFO.top:1)*westTop(k)*mixTop(k)*bossTop(k)*menuTop(k)*gachaTop(k);   /* the west's own: 37-west-items.js; cement: 37-cementblandaren.js; champions: 37-boss-items.js; Sibylla: 37-sibylla-meny.js */
 const sigGrip=k=>(k.bike>0?BIKE.grip:1)*(k.onPlan?PLAN.grip:1)*(k.mucky>0?MUCK.grip:1)*westGrip(k)*bossGrip(k)*menuGrip(k);
 const sigPush=(k,thr)=>(k.tow>0?TOW.push:0)+bossPush(k)+menuPush(k,thr)+thr*((k.bike>0?BIKE.push:0)+(k.onPlan?PLAN.push:0)+(k.mates>0?MATES.push:0));
 function updateSigs(dt){
@@ -603,7 +603,7 @@ function updateSigs(dt){
     }else k.onPlan=false;
     if(k.planG)drawPlan(k);
   }
-  updateHerds(dt);updateSvin(dt);updateMuck(dt);updateYarns(dt);updateWest(dt);updateMenu(dt);updateMixers(dt);updateBreaches(dt);updateStamp();updateTackles(dt);updateBoss(dt);updateCrops(dt);
+  updateHerds(dt);updateSvin(dt);updateMuck(dt);updateYarns(dt);updateWest(dt);updateMenu(dt);updateMixers(dt);updateBreaches(dt);updateStamp();updateTackles(dt);updateBoss(dt);updateCrops(dt);updateGacha(dt);
   for(let n=rings.length-1;n>=0;n--){
     const r=rings[n];r.t+=dt;
     if(r.t>.5){scene.remove(r.m);rings.splice(n,1);continue;}
@@ -651,7 +651,7 @@ function drawSigs(){
       if(on){k.iceG.position.set(k.x,k.y+1.2,k.z);k.iceG.rotation.y=k.yaw;}
     }
   }
-  drawWest();drawMenu();drawMixers();drawTackles();drawBoss();drawCrops();
+  drawWest();drawMenu();drawMixers();drawTackles();drawBoss();drawCrops();drawGacha();
 }
 function clearSigs(){
   for(const k of karts){
@@ -668,5 +668,5 @@ function clearSigs(){
   for(const r of rings)scene.remove(r.m);
   herds.length=0;muck.length=0;yarns.length=0;rings.length=0;
   if(tifoEl)tifoEl.classList.remove('on');
-  clearSvin();clearWest();clearMenu();clearMixers();clearTackles();clearBoss();clearCrops();
+  clearSvin();clearWest();clearMenu();clearMixers();clearTackles();clearBoss();clearCrops();clearGacha();
 }

@@ -3,7 +3,7 @@
 A silly PS1-style kart racer through the Skåne countryside. Three.js r128,
 plain JavaScript, no build step.
 
-27 tracks and eight cups of at most four rounds. Two home cups without a
+34 tracks and nine cups of at most four rounds. Two home cups without a
 champion: Skånecupen (Veberöd, Lund, Tollarp, Hörby) and Sommarcupen (Åhus,
 Glimmingehus, Ales stenar, the bridge). Then championships built on LEGO
 Racers' cup shape (ideas only): Österlencupen, Kustcupen and Vildmarkscupen
@@ -12,6 +12,14 @@ Finalen against Raket-Rune (Rosengård, then Raket-Runes runda). Out west, a
 parallel tour open from the start: Västgötacupen (Lerum, Borås, Trollhättan)
 against Regnmolnet, then Göteborgscupen (Avenyn, Hisingen, Ullevi) against
 Hamnkranen. Finalen still needs only the three Skåne championships.
+
+Open from the start too: SKÅNE 99999!! WINNER CUP, Skåne as a gacha game
+(Helsingborg Kärnan Jackpott, Kullaberg Legendary, Ystad Loothamnen and Söderslätt Mega
+Pachinko) against Sälla-San, an anime turtle goddess on a floating throne
+cushion. Its boxes are loot boxes: only the Gachalådan comes out (GRATIS-SNURR,
+MYNTREGN, DAGLIG INLOGGNING, FEM-STJÄRNIG RECENSION, PITY-TIMER,
+MIKROTRANSAKTION, and her own TIDSLÅSET), and the slot shows each item's
+rarity tier when it stops.
 
 Three bonus tracks outside the cups, marked BONUSBANA in the stage picker:
 Sibylla, Extra Allt Grand Prix (two laps from a Sibylla car park through the
@@ -101,6 +109,7 @@ tools/bodil_test.py         headless test: Bodil, her Grisörat, BRÅK OCH TRÅK
 tools/promenad_test.py      headless test: Bodils promenad, its hazards, the TV, Bodil's nap and her passport page
 tools/idalaskolan_test.py   headless test: Idalaskolan, its indoor sections, the gym ball, Victor and Carl's lines, the bell
 tools/lomma_test.py         headless test: Lomma Beach, its sectors and sand, the beach ball, the speaker's lines, the postcard
+tools/winner_test.py        headless test: the Winner Cup's Gachalådan items and rarity tiers, TIDSLÅSET, the overlays on a phone
 tools/crop_circles_test.py  headless test: Gröna gubben's SÄDESCIRKLARNA, the saucer, the spin round, who gets through, the AI
 tools/fusk_test.py          headless test: the hidden FUSKKODER sheet, its way in on keyboard and phone, every cheat
 tools/targetless_test.py    headless test: every item can be spent with nobody to aim at; the AI catch-up pace
@@ -150,9 +159,10 @@ python3 tools/bodil_test.py             # Bodil: driver select, the tackle and i
 python3 tools/promenad_test.py          # Bodils promenad: launcher, sprinkler, TV, the victory nap, the dog page
 python3 tools/idalaskolan_test.py       # Idalaskolan: hallway and gym, the gym ball, the brothers' lines, the bell, the postcard
 python3 tools/lomma_test.py             # Lomma Beach: the sectors and sand, the beach ball, the speaker's lines, the postcard
-python3 tools/vastgota_test.py          # the west and bonus tracks and Lomma: layout, fuel stops, stamps, full AI races
+python3 tools/vastgota_test.py          # the west, bonus, Lomma and Winner Cup tracks: layout, fuel stops, stamps, full AI races
 python3 tools/svin_test.py
 python3 tools/beans_test.py
+python3 tools/winner_test.py            # Winner Cup: loot-box odds and pity, the six Gachalådan items, TIDSLÅSET, phone overlays
 python3 tools/crop_circles_test.py      # Gröna gubben's crop circles: the pattern, the spin round, antennae, the AI
 python3 tools/targetless_test.py
 python3 tools/feel_test.py              # camera shake, turbo view kick, body squash and roll
