@@ -80,6 +80,9 @@ const CARS=[
    mul:{maxSpeed:0.99,power:0.96,gripOn:1.08,offRoad:1.0,boostMul:1.01,burn:0.94,spinResist:0.95}},
   {id:'kranbil',name:'HISINGE KRANBIL', sub:'MOBILKRAN MED LAST', sig:'hamnkranen', npc:true,blurb:'',role:'TUNG · KORTA SPINN · STARK BOOST · TÖRSTIG',
    mul:{maxSpeed:1.0,power:0.95,gripOn:1.04,offRoad:0.96,boostMul:1.04,burn:1.18,spinResist:0.75}},
+  /* the Winner Cup's champion (js/30-salla.js) */
+  {id:'kuddtron',name:'KUDDTRONEN', sub:'SVÄVANDE TRONKUDDE', sig:'salla', npc:true,blurb:'',role:'LÄTT · MJUK I KURVORNA · LÅNG BOOST',
+   mul:{maxSpeed:1.0,power:1.02,gripOn:1.03,offRoad:1.02,boostMul:1.03,burn:0.96,spinResist:0.9}},
   {id:'stenkart',name:'TROLLHÄTTE STENKÄRRA', sub:'HUGGEN UR SLUSSMUREN', sig:'slusstrollet',
    blurb:'Hewn out of the old lock wall, moss and all, with the lock wheel bolted on the back. Slow to wind up flat out, but nothing spins it for long and it climbs like a lock filling up.',
    role:'TÅL SPINN · BACKAR OCH GRUS · LÅG TOPPFART',
@@ -869,6 +872,8 @@ function buildKart(color,kind,car,opt){
     buildWeiron(cab,skin,dark,anim);
   }else if(kind==='bodil'){
     buildBodil(cab,skin,dark,anim);
+  }else if(kind==='salla'){
+    buildSalla(cab,skin,dark,anim);
   }else if(kind==='bjorn'||kind==='mehmet'||kind==='anders'||kind==='granny'||kind==='teo'||kind==='amanda'){
     buildDriver(kind,addc,add,skin,dark,car);
   }else if(kind==='ghost'||kind==='viking'||kind==='gubbe'||kind==='rune'){
@@ -1058,9 +1063,17 @@ const CHARS=[
         pass:'(Ser inte ens åt dig.)',mud:'(Det här blir ett bad sen.)',jump:'(Öronen först!)',
         win:'(Bär pokalen till soffan. Somnar bredvid den.)',lose:'(Det var nog någon annans fel.)',idle:'(Någonstans prasslar en påse.)'},
    homeSay:{shortcut:'(Den här vägen går hon varje dag. Bakom busken.)',win:'(Hem till soffan. Pokalen får ligga bredvid.)'},
-   blurb:'Bodil är en cockerspaniel med fräknig brunvit päls, en vit strimma ner över nosen och enorma öron. Hon hör inte \'kom\'. Hon hör en påse öppnas. Hon kör med tassarna på ratten, ser helt oskyldig ut vid startljuset och tycker att flygande tacklingar är helt vanlig racing.'}
+   blurb:'Bodil är en cockerspaniel med fräknig brunvit päls, en vit strimma ner över nosen och enorma öron. Hon hör inte \'kom\'. Hon hör en påse öppnas. Hon kör med tassarna på ratten, ser helt oskyldig ut vid startljuset och tycker att flygande tacklingar är helt vanlig racing.'},
+  /* the Skåne 99999!! Winner Cup's champion (js/30-salla.js; item and quirk in js/37-gacha.js) */
+  {id:'salla',boss:'winner',short:'SÄLLA',name:'SÄLLA-SAN',role:'GACHAGUDINNAN',sig:'kuddtron',home:'soderslatt',
+   color:0xb03aa8,maxSpeed:43.4,power:28,offRoad:0.70,boostMul:1.46,gripOn:10.4,
+   quirk:['INLOGGNINGSBONUS','Varje nytt varv: en liten gratis fartknuff, bara för att du loggade in.'],
+   say:{pick:'Välkommen tillbaka, äventyrare!',start:'Dagens chans att vinna: 0,6 %. För dig.',
+        home:'Mitt bräde. Mina kulor. Mina odds.',hit:'DET DÄR VAR INTE MED I VILLKOREN!',
+        pass:'Uppgradera för att se vem som körde om dig.',win:'LEGENDARISK! Som väntat.',lose:'Bättre lycka nästa dragning.'},
+   blurb:'Sälla-San är en sköldpaddsgudinna med kronan på sned, en mantel som fladdrar och ögon som glittrar som en tiodragning. Hon svävar fram på en tronkudde, delar ut inloggningsbonus till sig själv varje varv och har aldrig förlorat ett lotteri hon själv har ritat.'}
 ];
-const GRID=['arne','billy','bjorn','mehmet','anders','cow','teo','victor','carl','amanda','britta','slusstrollet','aspenmonstret','kaptenmas','domaren','weiron','bodil','spoket','viking','gubbe','rune','regnmolnet','hamnkranen'].map(id=>CHARS.findIndex(c=>c.id===id));
+const GRID=['arne','billy','bjorn','mehmet','anders','cow','teo','victor','carl','amanda','britta','slusstrollet','aspenmonstret','kaptenmas','domaren','weiron','bodil','spoket','viking','gubbe','rune','regnmolnet','hamnkranen','salla'].map(id=>CHARS.findIndex(c=>c.id===id));
 const GRID_COLS=Math.max(Math.ceil(Math.sqrt(GRID.length)),Math.ceil(GRID.length/3));   /* 3x3 for nine, then wider: never past three rows */
 const kindOf=c=>c.kind||c.id;
 /** a champion is playable once their cup is won; everyone else always is */
@@ -1115,7 +1128,11 @@ const CHAMPS={
   hamnkranen:{name:'HAMNKRANEN',full:'HAMNKRANEN',color:0xf08a1c,ai:true,kind:'hamnkranen',car:'kranbil',
    maxSpeed:44.0,power:27,offRoad:.74,boostMul:1.46,gripOn:10.4,
    lineSpread:1.6,caution:2.3,lookAdd:3,driftLove:1.1,lean:{traffic:1.5},
-   say:'Last kommer! Ingen kör förbi hamnen.'}};
+   say:'Last kommer! Ingen kör förbi hamnen.'},
+  salla:{name:'SÄLLA-SAN',full:'SÄLLA-SAN',color:0xb03aa8,ai:true,kind:'salla',car:'kuddtron',
+   maxSpeed:44.2,power:29,offRoad:.74,boostMul:1.50,gripOn:10.8,
+   lineSpread:0.8,caution:2.5,lookAdd:5,driftLove:1.1,lean:{risk:1.3},
+   say:'Välkommen, äventyrare. Din förlust är redan inräknad i oddsen.'}};
 /* Carl and Victor each insist the other has an unfair advantage, so whichever one you drive
    brings the other along: the guest takes Nisse's slot (unless Nisse is this cup's rival) */
 const GUEST_SLOT=4;

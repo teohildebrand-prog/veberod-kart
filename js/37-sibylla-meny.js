@@ -18,12 +18,16 @@ const TOWER={n:3,gap:0.6,grip:0.07,mass:0.6,roll:24,life:4.5,r:3.0,spin:1.0,slow
 const KORV={speed:34,min:62,life:2.4,r:2.5,time:1.4,pull:34};   /* KORV MED BRÖD */
 const MENU_IDS=['nummer','lask','mos','rulle','torn','korv'];
 
-/** the items that come out of this track's boxes, or none */
-const eventPool=()=>stage?Object.keys(SIGS).filter(id=>SIGS[id].event===stage.id):[];
+/** the items that come out of this track's boxes, or none: an item's event names one track
+    (SIGS[id].event===stage.id) or a set that several tracks share (stage.event, the Winner Cup's) */
+const eventPool=()=>stage?Object.keys(SIGS).filter(id=>SIGS[id].event&&(SIGS[id].event===stage.id||SIGS[id].event===stage.event)):[];
+/* an event's own way to pick from its pool (the gacha rarity tiers: js/37-gacha.js); otherwise even odds */
+const EVENT_PICK={};
 /** on an event track every box gives one of the event's items */
 function eventSig(k){
-  const ids=eventPool();
-  return ids.length?ids[(Math.random()*ids.length)|0]:null;
+  const ids=eventPool();if(!ids.length)return null;
+  const P=EVENT_PICK[stage.event||stage.id];
+  return P?P(k,ids):ids[(Math.random()*ids.length)|0];
 }
 
 SIGS.nummer={event:'sibylla',name:'NUMMER 47!',

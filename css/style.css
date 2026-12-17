@@ -199,6 +199,37 @@
   #mos i:first-child{left:24%}
   #mos i:last-child{left:64%;animation-delay:-.1s}
   @media (prefers-reduced-motion:reduce){#mos i{animation:none}}
+  /* Gachalådan (js/37-gacha.js): TIDSLÅSET's loading screen, Mikrotransaktion's paywall, the rarity banner */
+  #gachaLoad,#gachaPay{inset:0;z-index:2;display:grid;place-items:center;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .15s}
+  #gachaLoad.on,#gachaPay.on{visibility:visible;opacity:1}
+  #gachaLoad{background:radial-gradient(circle at 50% 45%,rgba(60,20,110,.86),rgba(10,4,24,.94))}
+  #gachaLoad div{display:grid;justify-items:center;gap:10px;font-family:'Press Start 2P',monospace;color:#fff6e0;text-align:center}
+  #gachaLoad i{width:54px;height:54px;border-radius:50%;border:6px solid rgba(242,196,48,.25);border-top-color:#f2c430;animation:gspin .7s linear infinite}
+  #gachaLoad span{font-size:clamp(14px,4vw,22px)}
+  #gachaLoad b{font-size:clamp(11px,3vw,16px);color:#f2c430}
+  #gachaLoad small{font-size:clamp(8px,2.2vw,11px);opacity:.75;max-width:80vw}
+  @keyframes gspin{to{transform:rotate(360deg)}}
+  #gachaPay{background:rgba(20,4,16,.35)}
+  #gachaPay div{display:grid;justify-items:center;gap:8px;padding:14px 18px;max-width:86vw;border-radius:14px;
+    background:linear-gradient(#2a0a4a,#14062a);border:3px solid #f2c430;box-shadow:0 0 0 3px #d8202a,0 8px 30px rgba(0,0,0,.5);
+    font-family:'Titillium Web',sans-serif;color:#fff6e0;text-align:center;animation:gpay .35s cubic-bezier(.2,1.6,.4,1)}
+  #gachaPay span{font-weight:900;font-size:clamp(15px,4.4vw,26px);line-height:1.05;color:#ff6a7a}
+  #gachaPay b{font-size:clamp(13px,3.6vw,20px);color:#5ad8ff}
+  #gachaPay em{font-style:normal;font-weight:900;font-size:clamp(13px,3.6vw,18px);padding:4px 18px;border-radius:999px;
+    background:linear-gradient(#ffe08a,#f2c430 50%,#b8861a);color:#3a1a00}
+  @keyframes gpay{from{transform:scale(.4)}to{transform:none}}
+  #gachaRare{left:0;right:0;top:30%;display:grid;justify-items:center;gap:2px;visibility:hidden;pointer-events:none;
+    font-family:'Titillium Web',sans-serif;text-align:center;--tier:#c8d0dc}
+  #gachaRare.on{visibility:visible}
+  @media (orientation:portrait){#gachaRare{top:37%}}   /* below the minimap on a phone */
+  #gachaRare.pop{animation:grare .5s cubic-bezier(.2,1.6,.4,1)}
+  #gachaRare b{font-size:clamp(20px,6vw,40px);letter-spacing:2px;color:var(--tier);text-shadow:0 0 10px var(--tier),0 2px 0 #1a0a2a}
+  #gachaRare span{font-weight:900;font-style:italic;font-size:clamp(18px,5.4vw,36px);color:#fff;
+    padding:0 14px;background:linear-gradient(90deg,transparent,var(--tier) 20%,var(--tier) 80%,transparent);text-shadow:0 2px 0 #1a0a2a}
+  #gachaRare i{font-style:normal;font-weight:700;font-size:clamp(12px,3.4vw,18px);color:#fff6c0;text-shadow:0 1px 0 #1a0a2a}
+  #gachaRare.t5 span{background:linear-gradient(90deg,transparent,#ff4ad8 15%,#f2c430 50%,#4af0ff 85%,transparent)}
+  @keyframes grare{from{transform:scale(2.2);opacity:0}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){#gachaLoad i,#gachaPay div,#gachaRare.pop{animation:none}}
 
   /* chrome-on-aqua callouts */
   #flash{top:0;left:0;right:0;bottom:0;display:grid;place-items:center;text-align:center}

@@ -6,7 +6,9 @@ const CUP_ROLE={veberod:'Blandat underlag och de första genvägarna.',lund:'Pre
   glimminge:'Ren racing i månsken, utan genvägar.',ales:'Fart på sanden och två hemliga passager.',
   lerum:'Rena utgångar och balanserad styrning.',boras:'Förutsägbart grepp och rätt vägval i regnet.',
   trollhattan:'Motorkraft, backar och bränsleplanering.',avenyn:'Fart på raksträckorna och disciplin vid inbromsning.',
-  hisingen:'Grov mark och kontroll i sladden.',ullevi:'Start, kurvor och omkörningar, allt på en gång.'};
+  hisingen:'Grov mark och kontroll i sladden.',ullevi:'Start, kurvor och omkörningar, allt på en gång.',
+  karnan:'Neon, ett mynt som rullar och trappan som genväg.',kullaberg:'Boostplattor, blixtar och ett valv att skjuta upp.',
+  ystad:'Kisthopp, VIP-repet och färjan genom dockan.',soderslatt:'Uppför rännan, sicksack ner, silverkulor och JACKPOTT.'};
 /* No cup runs longer than four rounds. Skånecupen and Sommarcupen are the home cups, no champion.
    LEGO Racers' shape: three cups of four with a champion each, the same three mirrored and
    in reverse order once won, then Finalen: Rosengård, then Raket-Rune's own circuit. */
@@ -27,7 +29,10 @@ const CUPS=[
   {id:'vastgota',name:'VÄSTGÖTACUPEN',short:'VÄSTGÖTA',rounds:['lerum','boras','trollhattan'],champ:'regnmolnet',
    blurb:'Lerum, rainy Borås and the locks of Trollhättan. Regnmolnet has followed every race here, and it has rained on all of them.'},
   {id:'goteborg',name:'GÖTEBORGSCUPEN',short:'GÖTEBORG',rounds:['avenyn','hisingen','ullevi'],champ:'hamnkranen',need:'vastgota',
-   blurb:'The Avenue, the docks on the wrong side of the river and a stadium final. Hamnkranen guards the harbour and drops containers.'}];
+   blurb:'The Avenue, the docks on the wrong side of the river and a stadium final. Hamnkranen guards the harbour and drops containers.'},
+  /* the gacha tour (js/29-winner-*.js): open from the start like the west, its boxes are loot boxes */
+  {id:'winner',name:'SKÅNE 99999!! WINNER CUP',short:'99999!!',rounds:['karnan','kullaberg','ystad','soderslatt'],champ:'salla',
+   blurb:'Skåne as a mobile-game ad: a jackpot castle, a legendary headland, a loot-box harbour and a pachinko board the size of the plain. Every box is a loot box, and Sälla-San sets the odds.'}];
 /* the three championships that invite you to Finalen */
 const FINAL_CUPS=['osterlen','kust','vild'];
 const cupDef=c=>CUPS.find(C=>C.id===((c&&c.cup)||'skane'))||CUPS[0];
@@ -98,7 +103,8 @@ const PAINTS=[{id:null,name:'ORIGINAL'},
   {id:'c3',name:'UFO-GRÖN',color:0x4fd04a,unlock:'win_vild'},
   {id:'c4',name:'RAKETRÖD',color:0xd82a2a,unlock:'win_final'},
   {id:'c5',name:'ASFALTSBLÅ',color:0x4a5a70,unlock:'win_vastgota'},
-  {id:'c6',name:'KRANORANGE',color:0xf08a1c,unlock:'win_goteborg'}];
+  {id:'c6',name:'KRANORANGE',color:0xf08a1c,unlock:'win_goteborg'},
+  {id:'c7',name:'GACHALILA',color:0xb03aa8,unlock:'win_winner'}];
 /* beating a champion also gives one piece of their kart, cosmetic only */
 const PARTS=[{id:null,name:'INGEN'},
   {id:'lantern',name:'SPÖKLYKTAN',unlock:'win_osterlen'},
@@ -106,7 +112,8 @@ const PARTS=[{id:null,name:'INGEN'},
   {id:'antenna',name:'UFO-ANTENNEN',unlock:'win_vild'},
   {id:'fins',name:'RAKETFENORNA',unlock:'win_final'},
   {id:'paraply',name:'PARAPLYET',unlock:'win_vastgota'},
-  {id:'krok',name:'KRANKROKEN',unlock:'win_goteborg'}];
+  {id:'krok',name:'KRANKROKEN',unlock:'win_goteborg'},
+  {id:'krona',name:'GACHAKRONAN',unlock:'win_winner'}];
 const partOn=()=>{const P=PARTS.find(q=>q.id&&q.id===SAVE.part&&SAVE.unlock[q.unlock]);return P?P.id:null;};
 function addPart(v,id){
   const add=(g,m,x,y,z)=>{const e=new THREE.Mesh(flat(g),m);e.position.set(x,y,z);v.lean.add(e);return e;};
@@ -136,6 +143,12 @@ function addPart(v,id){
     add(new THREE.BoxGeometry(.1,.1,1.0),m,-.6,2.12,-.85);
     add(new THREE.CylinderGeometry(.015,.015,.6,3),st,-.6,1.8,-.4);
     const h=add(new THREE.TorusGeometry(.12,.035,4,8,Math.PI*1.4),st,-.6,1.45,-.4);h.rotation.z=2.4;
+  }else if(id==='krona'){                   /* Sälla-San's crown on a pole, a gem on every point */
+    const g=psMat({color:0xf2c430}),gem=psMat({color:0xff4ad8,unlit:true});
+    add(new THREE.CylinderGeometry(.03,.03,1.4,4),psMat({color:0xb8861a}),-.6,1.5,-1.25);
+    add(new THREE.CylinderGeometry(.24,.26,.12,8),g,-.6,2.24,-1.25);
+    for(let n=0;n<5;n++){const a=n/5*6.283;add(new THREE.ConeGeometry(.05,.22,4),g,-.6+Math.sin(a)*.22,2.4,-1.25+Math.cos(a)*.22);
+      add(new THREE.SphereGeometry(.035,4,3),gem,-.6+Math.sin(a)*.22,2.53,-1.25+Math.cos(a)*.22);}
   }
 }
 let paintSel=SAVE.paint;
@@ -342,6 +355,7 @@ function placeOnGrid(){
     k.shy=!!P&&P.id==='aspenmonstret';k.shyT=0;k.ref=!!P&&P.id==='domaren';
     k.rain=0;k.offside=0;k.dive=0;
     k.stamp=!!P&&P.id==='weiron';k.stampSeen=k.usedAt;              /* Stämpla in: 37-cementblandaren.js */
+    k.login=!!P&&P.id==='salla';k.loginLap=null;k.pityNext=false;   /* Inloggningsbonus: 37-gacha.js */
     k.nose=!!P&&P.id==='bodil';k.dogOut=false;k.dogWarn=0;k.dogBack=null;k.tipT=0;   /* Godisnosen and the tackle: 37-brak-och-trak.js */
     k.orig=!!P&&!!P.orig;k.clean=false;k.teoGap=0;k.idleT=0;k.idleDone=false;
     k.y=groundAt(k.x,k.z,s);
