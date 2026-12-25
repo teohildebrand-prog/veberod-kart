@@ -84,6 +84,14 @@ function menuStep(ctx,fx,s,t){
   }else if(i===3||i===6||i===11)for(const m of ch.stab)musicVoice(ctx,[fx.gate],'sawtooth',midiHz(m),t,.11,.03,2600,700,[-7,7]);
   const lead=MENU_LEAD[part],n=lead&&lead[s&63];
   if(n)musicVoice(ctx,[fx.gate,fx.echo],'square',midiHz(n[1]),t,n[2]*MUSIC_STEP*.9,.05,2400,1500);
+  if(typeof julOn==='function'&&julOn())menuJul(ctx,fx,i,n,t);
+}
+/** the Christmas look (js/52-jul.js) adds sleigh bells on the eighths and a glockenspiel an octave over the lead */
+function menuJul(ctx,fx,i,n,t){
+  if(!(i&1)){const acc=(i&3)===0;
+    musicNoise(ctx,fx,t,acc?.16:.09,acc?.06:.035,'bandpass',5200);
+    musicNoise(ctx,fx,t+.03,.07,.025,'bandpass',6300);}
+  if(n)musicVoice(ctx,[fx.gate,fx.echo],'sine',midiHz(n[1]+12),t,.5,.045,6000,3000);
 }
 const menuStepTime=(m,s)=>m.t0+s*MUSIC_STEP+(s&1?MUSIC_SWING:0);
 /** plays the theme while the menus are up: schedules a quarter second ahead, fades out when a race starts */
