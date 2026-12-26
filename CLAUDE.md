@@ -32,7 +32,7 @@ Where things live, by number band (92 files, ~27k lines):
 - `32`-`40`: time trial, cups (`CUPS` in js/33-skanecupen.js), pickups, picnic stamps, postcards, items (`37-*`; `SIGS` in js/37-signature-items.js; event item sets in js/37-sibylla-meny.js and js/37-gacha.js), fuel (`FUEL_MUL` in js/38-statolja.js), shortcuts (js/40-genvagar.js).
 - `41`-`47`: input, audio, physics and AI (`drive()`, `aiControl()`, rubber band `PACE` in js/43-physics.js), kart drawing, camera, minimap, HUD.
 - `48-world.js` `buildWorld(stage)` builds the scene; `49-race-flow.js` owns the race state machine (`state`: `'menu'`, `'grid'`, `'race'`, `'over'`), `resetRace()`, `startRace()`.
-- `50`-`57`: debug menu (`DBG`), sandlåda, the hidden cheat sheet (`FUSKEN`, toggles in `SAVE.fusk`; js/51-fuskkoder.js), gamepad (`PADBACK`), baked stage art, stage select, the main loop, player name.
+- `50`-`57`: debug menu (`DBG`), sandlåda, the hidden cheat sheet (`FUSKEN`, toggles in `SAVE.fusk`; js/51-fuskkoder.js), the Christmas menu look (`julOn()`, 1 December to Knut or `SAVE.jul`; js/52-jul.js), gamepad (`PADBACK`), baked stage art, stage select, the main loop, player name.
 - js/56-loop.js is the frame loop: `requestAnimationFrame`, frame dt capped at 0.1 s, physics stepped at fixed `1/120` s (max 10 steps per frame) for every kart while racing, then draw, HUD, audio, render. It calls `buildWorld(stage)` and starts the loop at load, so whatever `buildWorld()`, `placeOnGrid()` and `resize()` call must come from an earlier file.
 
 ## Build
