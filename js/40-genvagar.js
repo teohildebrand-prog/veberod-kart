@@ -99,7 +99,8 @@ const SIG_OPENS={arne:'ahead',billy:'ahead',cow:'ahead',mehmet:'ahead',teo:'ahea
   regnmolnet:'ahead',hamnkranen:'ahead',viking:'ahead',bodil:'ahead',
   victor:'near',spoket:'near',lask:'near',rulle:'near',torn:'near',
   rune:'own',weiron:'shot',mos:'shot',korv:'shot',
-  salla:'near',myntregn:'ahead',recension:'shot',mikro:'ahead'};
+  salla:'near',myntregn:'ahead',recension:'shot',mikro:'ahead',
+  snoboll:'shot',small:'near'};
 const OPEN={reach:90,speed:60,r:22};        /* samples up the road; m/s the 'ahead' effect travels; metres round the kart */
 const breaches=[];
 /** the closed mouths within r metres of k */

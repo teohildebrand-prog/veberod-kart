@@ -46,6 +46,7 @@ def main():
         page.fill('#nameBox', 'teo', timeout=10000)
         page.keyboard.press('Enter')
         ev = page.evaluate
+        ev("()=>{SAVE.jul='off';}")   # ordinary box odds: no Christmas items mixed in, whatever the date
         wait = page.wait_for_timeout
 
         # a normal single race first: the toggle is off and boxes give the usual mix

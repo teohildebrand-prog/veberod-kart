@@ -45,6 +45,7 @@ function pickWeighted(keys,w){
     which comes back as ['sig', 1, which] */
 function rollItem(k){
   const ev=k&&eventSig(k);if(ev)return ['sig',1,ev];                /* an event track's own items only: js/37-sibylla-meny.js */
+  const jul=julMix(k);if(jul)return ['sig',1,jul];                  /* in the Christmas season, a Christmas item now and then: js/37-jul-items.js */
   if(k&&(sigMode||Math.random()<SIG_CHANCE))return ['sig',1,pickSig(k)];   /* Signaturläge: nothing else */
   return [pickWeighted(FAMILIES,ITEMODDS.family),pickWeighted([0,1,2],ITEMODDS.level)+1];
 }
