@@ -155,8 +155,13 @@ pipeline {
         sh 'python3 tools/jul_items_test.py'
       }
     }
+    stage('Christmas tracks test') {
+      steps {
+        sh 'python3 tools/jul_tracks_test.py'
+      }
+    }
   }
   post {
-    always { archiveArtifacts artifacts: 'fuel-audit.json,band-audit.json,smoke.png,sig-*.png,beans-*.png,west-*.png,weiron-*.png,meny-*.png,bodil-*.png,boss-*.png,crop-*.png,banner-*.png,idalaskolan-*.png,lomma-*.png,fusk-*.png,winner-*.png,jul-*.png,julitems-*.png', allowEmptyArchive: true }
+    always { archiveArtifacts artifacts: 'fuel-audit.json,band-audit.json,smoke.png,sig-*.png,beans-*.png,west-*.png,weiron-*.png,meny-*.png,bodil-*.png,boss-*.png,crop-*.png,banner-*.png,idalaskolan-*.png,lomma-*.png,fusk-*.png,winner-*.png,jul-*.png,julitems-*.png,jultrack-*.png', allowEmptyArchive: true }
   }
 }
