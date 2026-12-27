@@ -635,3 +635,10 @@ The second Christmas track; "Pepparkaksbyn" was one of the brainstorm's track id
   - Stamps: Pepparkaksdeg (main street), Varm choklad (out on the ice), Polkagris (in the air over the sugar-cube jump). Postcard "God jul från Pepparkaksbyn!".
   - `FUEL_MUL` 0.35 (neutral 36.9 a lap, one stop). The fuel stops are on the main street and in the woods before the line: a stop in the pond loop was skipped by the ice road, and one below the bakery was missed from the left line after the hill bend.
 - Tests: `tools/jul_tracks_test.py` covers it (all `group:'jul'` stages); added to `tools/shortcut_test.py` and `tools/vastgota_test.py` (full races 153-187 s both ways, no tractor). Fuel audit, smoke pass.
+
+## Presents to collect (2026-12-27)
+The first part of the JUL MARKNAD. Teo's picks: presents collected in races are the money at the market, the 24 calendar doors give rare items money can't buy, and the market is a 3D square you drive round (built next, on top of this). The numbers below are Claude's defaults.
+- js/36-julklappar.js (new, after js/36-vykort.js): through the Christmas season (`julOn()`, or JULTEMA PÅ) wrapped presents lie on the main road of every track, five on an ordinary track and eight on a Christmas one, plus one on each shortcut. Only the player picks them up, only on the road they're on; each counts once a lap and they all come back on the next lap. The finish adds five for a win, three for second, two for third and one otherwise. Not in a time trial, the sandbox, or out of season.
+- `SAVE.julk = {n, total}`: presents to spend and ever collected, saved the moment one is touched. A toast counts them; the results sheet says how many the race gave; a cup round shows it as a toast.
+- Hooks: `buildPresents` in `buildWorld`, `resetPresents` in `resetRace`, `updatePresents`/`checkPresents` in the frame loop, `julkFinish` in `finish`.
+- Tests: `tools/julklappar_test.py` (new, in Jenkins, screenshot julklapp-race.png). Smoke, race flow and the Christmas look test pass.

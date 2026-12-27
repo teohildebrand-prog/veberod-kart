@@ -32,6 +32,7 @@ function resetRace(){
   shutPassages(null);
   if(TT)for(const it of items){it.cool=1e9;it.mesh.visible=false;}   /* no items in a time trial */
   for(const o of stampObjs)o.mesh.visible=!TT;
+  resetPresents();
   clearPowerups();
   for(const k of karts){k.dome.visible=false;if(k.panG)k.panG.visible=false;}
   dbgOnReset();
@@ -43,6 +44,8 @@ function finish(){
   state='over';setPause(false);
   lastWord=sayLine(player.place===1?'win':'lose')||'';
   if(lastWord)toast(lastWord);
+  julkLine=julkFinish();
+  if(julkLine&&CUP)setTimeout(()=>toast(julkLine),1800);
   if(CUP){cupFinishPending=true;return;}    /* the rest of the field finishes first */
   showDone();
 }
@@ -64,7 +67,7 @@ function showDone(){
     ol.appendChild(li);
   });
   const [got,of]=stageStamps(stage);
-  document.getElementById('doneStamps').textContent=of?'PICKNICKSTÄMPLAR PÅ '+stage.name+': '+got+'/'+of:'';
+  document.getElementById('doneStamps').textContent=(of?'PICKNICKSTÄMPLAR PÅ '+stage.name+': '+got+'/'+of:'')+(julkLine?(of?'  ·  ':'')+julkLine:'');
   doneButtons(c?'cup':'race');
   if(!c&&player.done)saveBest();
   sheetDone.classList.remove('hide');

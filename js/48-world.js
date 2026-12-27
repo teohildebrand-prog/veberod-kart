@@ -34,4 +34,5 @@ function buildWorld(st){
   buildItems();
   hazardsFor(st);
   buildStamps(st);
+  buildPresents(st);
 }

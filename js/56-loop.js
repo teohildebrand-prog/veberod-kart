@@ -17,7 +17,7 @@ function frame(now){
     else t.rot.rotation.z+=t.speed*dt;
   }
   skyMesh.position.copy(camera.position);
-  updateItems(dt);updateRockets(dt);updateStamps(dt);updateBlockers(dt);
+  updateItems(dt);updateRockets(dt);updateStamps(dt);updatePresents(dt);updateBlockers(dt);
   if(state!=='race'&&state!=='over')updateHazards(dt);
   if(tractorT>0){tractorT-=dt;tractor.position.y+=dt*(tractorT<0.5?2:0);if(tractorT<=0)tractor.visible=false;}
   const lamps=player.v.lamps;
@@ -53,7 +53,7 @@ function frame(now){
     }
     if(steps>=10)acc=0;                       /* frame-rate spiral guard */
     raceTime+=steps*FIXED;          /* sim time, and it runs on after the flag so late finishers get real times */
-    checkPickups();checkStamps();updateHazards(dt);aiItemLines();raceLines(dt);
+    checkPickups();checkStamps();checkPresents();updateHazards(dt);aiItemLines();raceLines(dt);
     order();
     if(cupFinishPending){cupFinishPending=false;cupComplete();}
   }else{

@@ -25,6 +25,8 @@ The Christmas pack (being built, one track at a time): Julmarknaden, a Christmas
 market in a snowy castle yard, and Pepparkaksbyn, a village baked from
 gingerbread with a frozen pond, are the first of eight Christmas tracks for
 Adventscupen and Julaftonscupen. Their boxes hold only the nine Christmas items.
+Through the season wrapped presents lie on every track's road; pick them up
+(they come back every lap, and the finish adds a few) to spend at the Jul Marknad.
 
 Three bonus tracks outside the cups, marked BONUSBANA in the stage picker:
 Sibylla, Extra Allt Grand Prix (two laps from a Sibylla car park through the
@@ -124,6 +126,7 @@ tools/banner_test.py        headless test: the home crowd's HEJA banners for eve
 tools/jul_test.py           headless test: the Christmas menu look, its dates, the JULTEMA setting, phone fit, sleigh bells
 tools/jul_items_test.py     headless test: the nine Christmas items, their box odds in and out of season, the AI
 tools/jul_tracks_test.py    headless test: every Christmas track's checklist, its boxes, a race start and phone screenshots
+tools/julklappar_test.py    headless test: the presents to collect in races, the lap respawn, the finish bonus, off out of season
 tools/split.py        regenerate index.html/css/js from a single-file build
 tools/join.py         build the single-file game from the repo (split.py's inverse)
 tools/stage_art.py    bake the stage picker's portraits into js/54-stage-art.js
@@ -178,5 +181,6 @@ python3 tools/banner_test.py            # HEJA banners on each driver's home sta
 python3 tools/jul_test.py               # Christmas menus: season dates, snow, cap, lights, JULTEMA setting, phone sizes
 python3 tools/jul_items_test.py         # the nine Christmas items: box odds, each effect, nobody to hit, the AI, clean-up
 python3 tools/jul_tracks_test.py        # Christmas tracks: fuel, portrait, stamps, postcard, Christmas boxes, race start, phones
+python3 tools/julklappar_test.py        # presents to collect: pick-up, saved at once, back every lap, finish bonus, none out of season
 python3 tools/band_audit.py             # rubber band: six tracks by default, name stages to check others; --set PACE.ahead=0.25 to try a tuning
 ```
