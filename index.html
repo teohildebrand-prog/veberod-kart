@@ -31,6 +31,7 @@
     <div><div class="lbl">VARV</div><div class="val"><span id="lap">1</span><small id="laps">/3</small></div></div>
     <div><div class="lbl">PLATS</div><div class="val"><span id="pos">6</span><small>/6</small></div></div>
   </div>
+  <div id="mkWallet" class="plate" aria-label="Julklappar att handla för"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="6" width="12" height="9" fill="#d3202f"/><rect x="1" y="4" width="14" height="3" fill="#e8343f"/><rect x="7" y="4" width="2" height="11" fill="#ffd54a"/><path d="M8 4C5 0 3 3 6 4M8 4c3-4 5-1 2 0" stroke="#ffd54a" stroke-width="1.4" fill="none"/></svg><b>0</b></div>
   <div id="clock" class="plate">
     <div class="lbl">TID</div>
     <div class="val" id="time">0:00.00</div>
@@ -89,6 +90,7 @@
       <button class="go sec" id="btnTT">TIDSLOPP</button>
       <button class="go sec" id="btnFree">SANDLÅDA</button>
     </div>
+    <button class="go sec mresume" id="btnMarket" hidden>JULMARKNAD</button>
     <div class="mrow msec">
       <button class="alt" id="btnAlbum">PICKNICKPASSET</button>
       <button class="alt" id="btnSettings">INSTÄLLNINGAR</button>
@@ -292,6 +294,15 @@
   </div>
 </div>
 
+<div class="sheet hide" id="stall">
+  <div class="sheet-in" style="width:min(460px,100%)">
+    <h1 id="stTitle" style="font-size:clamp(20px,5.4vw,30px)">JULMARKNADEN</h1>
+    <h2 id="stWho"></h2>
+    <p class="stSay" id="stSay"></p>
+    <div id="stItems"></div>
+    <button class="go" id="btnStallGo" style="width:100%">KÖR VIDARE</button>
+  </div>
+</div>
 <div class="sheet hide" id="paused">
   <div class="sheet-in" style="width:min(340px,100%);text-align:center">
     <h1 style="font-size:clamp(24px,6vw,34px)">PAUSAD</h1>
@@ -532,6 +543,7 @@
 <script src="js/51-fuskkoder.js"></script>
 <script src="js/52-aero-bokeh.js"></script>
 <script src="js/52-jul.js"></script>
+<script src="js/52-julmarknad.js"></script>
 <script src="js/53-gamepad.js"></script>
 <script src="js/54-stage-art.js"></script>
 <script src="js/55-stage-select.js"></script>

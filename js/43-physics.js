@@ -259,7 +259,7 @@ function enterGate(k,H){
   if(k.ghostBuf)k.ghostBuf=[];
   shutPassages(k);                                /* your passage closes as you start a new lap */
   if(k.lap>=LAPS&&!k.done){k.done=true;k.total=t;if(k===player)finish();}
-  else if(k===player&&FREE)toast('VARV '+fmt(lt));
+  else if(k===player&&FREE&&!(typeof MK!=='undefined'&&MK.on))toast('VARV '+fmt(lt));
   else if(k===player&&!TT)toast('VARV '+Math.min(k.lap+1,LAPS)+'/'+LAPS);
 }
 function gateProgress(k){
