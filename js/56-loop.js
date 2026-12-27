@@ -53,7 +53,7 @@ function frame(now){
     }
     if(steps>=10)acc=0;                       /* frame-rate spiral guard */
     raceTime+=steps*FIXED;          /* sim time, and it runs on after the flag so late finishers get real times */
-    checkPickups();checkStamps();checkPresents();updateHazards(dt);aiItemLines();raceLines(dt);
+    checkPickups();checkStamps();checkPresents();updateMarket(dt);updateHazards(dt);aiItemLines();raceLines(dt);
     order();
     if(cupFinishPending){cupFinishPending=false;cupComplete();}
   }else{

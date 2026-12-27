@@ -302,6 +302,7 @@ function refreshMenu(){
   document.getElementById('saveNote').hidden=saveOK;
 }
 function showMenu(){
+  if(typeof leaveMarket==='function')leaveMarket();
   hideSheets();setPause(false);previewOn=false;unpeek();
   state='menu';camInit=false;CUP=null;cupSetup=false;TT=false;FREE=false;setMirror(false);
   document.body.classList.remove('racing','free');

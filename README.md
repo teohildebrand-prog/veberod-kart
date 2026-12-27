@@ -127,6 +127,7 @@ tools/jul_test.py           headless test: the Christmas menu look, its dates, t
 tools/jul_items_test.py     headless test: the nine Christmas items, their box odds in and out of season, the AI
 tools/jul_tracks_test.py    headless test: every Christmas track's checklist, its boxes, a race start and phone screenshots
 tools/julklappar_test.py    headless test: the presents to collect in races, the lap respawn, the finish bonus, off out of season
+tools/julmarknad_test.py    headless test: the JULMARKNAD square, the stalls' shops, the advent calendar by date, phone fit
 tools/split.py        regenerate index.html/css/js from a single-file build
 tools/join.py         build the single-file game from the repo (split.py's inverse)
 tools/stage_art.py    bake the stage picker's portraits into js/54-stage-art.js
@@ -182,5 +183,6 @@ python3 tools/jul_test.py               # Christmas menus: season dates, snow, c
 python3 tools/jul_items_test.py         # the nine Christmas items: box odds, each effect, nobody to hit, the AI, clean-up
 python3 tools/jul_tracks_test.py        # Christmas tracks: fuel, portrait, stamps, postcard, Christmas boxes, race start, phones
 python3 tools/julklappar_test.py        # presents to collect: pick-up, saved at once, back every lap, finish bonus, none out of season
+python3 tools/julmarknad_test.py        # Christmas market: stop on a stall's ring, buy and wear, calendar doors by date, phone sizes
 python3 tools/band_audit.py             # rubber band: six tracks by default, name stages to check others; --set PACE.ahead=0.25 to try a tuning
 ```
