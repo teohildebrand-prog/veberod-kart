@@ -22,8 +22,9 @@ MIKROTRANSAKTION, and her own TIDSLÅSET), and the slot shows each item's
 rarity tier when it stops.
 
 The Christmas pack (being built, one track at a time): Julmarknaden, a Christmas
-market in a snowy castle yard, is the first of eight Christmas tracks for
-Adventscupen and Julaftonscupen. Its boxes hold only the nine Christmas items.
+market in a snowy castle yard, and Pepparkaksbyn, a village baked from
+gingerbread with a frozen pond, are the first of eight Christmas tracks for
+Adventscupen and Julaftonscupen. Their boxes hold only the nine Christmas items.
 
 Three bonus tracks outside the cups, marked BONUSBANA in the stage picker:
 Sibylla, Extra Allt Grand Prix (two laps from a Sibylla car park through the

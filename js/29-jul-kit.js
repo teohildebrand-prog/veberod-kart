@@ -31,6 +31,14 @@ ROADTEX.julSno=()=>pixTex(64,64,g=>{
     g.fillRect((Math.random()*64)|0,(Math.random()*64)|0,1+((Math.random()*2)|0),1);}
   g.fillStyle='rgba(150,170,190,.35)';for(const x of [14,22,40,48])g.fillRect(x,0,3,64);   /* sledge runners */
 });
+/* pond ice on the shortcuts: full speed, little grip */
+SURF.julIs={top:o=>.97+.02*o,grip:o=>.62+.1*o,fuel:1.0,name:'ISEN'};
+SFX.julIs={dust:[.9,.95,1],noise:{f:2400,g:.012}};
+ROADTEX.julIs=()=>pixTex(64,64,g=>{
+  g.fillStyle='#bfe0f2';g.fillRect(0,0,64,64);
+  for(let i=0;i<40;i++){g.strokeStyle=Math.random()>.5?'rgba(255,255,255,.7)':'rgba(120,170,200,.5)';g.beginPath();
+    const x=Math.random()*64,y=Math.random()*64;g.moveTo(x,y);g.lineTo(x+(Math.random()-.5)*30,y+(Math.random()-.5)*30);g.stroke();}   /* skate scratches */
+});
 VERGEC.jul=['#f4f8ff','#e2eaf0','#c8d4de'];
 GROUND.jul={cell:40,stripe:0.5,verge:0xe6edf2,cols:[0xf4f7fa,0xeaf0f4,0xe0e8ee,0xf8fafc,0xd8e2e8,0xedf2f5]};
 
@@ -133,7 +141,7 @@ function jkSnowfall(n,box){
   JK.snow=flakes;
 }
 
-/* the loudspeaker: the Christmas voice */
+/* the loudspeaker: the Christmas voice; a stage's own pa:{start,lap,last,win,lose} replaces any of these */
 const JK_PA={
   start:['God jul och välkomna till julmarknaden! Kör försiktigt, glöggen är varm.','Tomten har ätit upp all gröt. Nu kör vi!'],
   lap:['Ett varv till! Ett ljus till i stakens!','Varvet klart. Pepparkakorna är slut i stånd fyra.'],
@@ -142,7 +150,7 @@ const JK_PA={
   lose:['Bättre lycka nästa jul! Tomten har antecknat ditt namn.']};
 function jkSay(key,n){
   if(!GK.said||GK.said[key])return;GK.said[key]=true;
-  const L=JK_PA[key];if(L)vastPA(L[(n==null?Math.floor(Math.random()*L.length):n)%L.length]);
+  const L=(stage&&stage.pa&&stage.pa[key])||JK_PA[key];if(L)vastPA(L[(n==null?Math.floor(Math.random()*L.length):n)%L.length]);
 }
 /** the race-long hazard: animation, the snowfall, the lap lines, sleigh bells at every lap */
 function jkLife(H){
@@ -155,7 +163,7 @@ function jkLife(H){
       if(state!=='race'||!player)return;
       if(raceTime>1.2&&!GK.said.start)jkSay('start');
       if(player.lap>GK.lap){GK.lap=player.lap;
-        if(player.lap===LAPS-1)jkSay('last');else if(player.lap>0&&player.lap<LAPS-1&&!GK.said['lap'+player.lap]){GK.said['lap'+player.lap]=true;vastPA(JK_PA.lap[player.lap%2]);}
+        if(player.lap===LAPS-1)jkSay('last');else if(player.lap>0&&player.lap<LAPS-1&&!GK.said['lap'+player.lap]){GK.said['lap'+player.lap]=true;{const L=(stage.pa&&stage.pa.lap)||JK_PA.lap;vastPA(L[player.lap%L.length]);}}
         jkBells();}
       if(player.done&&!GK.said.end){GK.said.end=true;jkSay(player.place===1?'win':'lose');}
     }});
