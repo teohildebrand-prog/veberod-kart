@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from smoke_test import serve  # noqa: E402
 
 DEFAULT_STAGES = ['lerum', 'boras', 'trollhattan', 'avenyn', 'hisingen', 'ullevi', 'sibylla', 'promenad', 'idalaskolan', 'lomma',
-                  'karnan', 'kullaberg', 'ystad', 'soderslatt']
+                  'karnan', 'kullaberg', 'ystad', 'soderslatt', 'julmarknad']
 
 LAYOUT = """(id) => {
   CUP = null; TT = false; FREE = false; mirrorSel = false;
