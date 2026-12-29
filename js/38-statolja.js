@@ -118,7 +118,7 @@ const FUEL_MUL={lund:0.69,veberod:0.58,bron:0.65,ahus:0.70,tollarp:0.63,glimming
   kalmar:0.61,rune:0.54,rosengard:0.54,horby:0.56,lerum:0.45,boras:0.54,trollhattan:0.46,avenyn:0.35,
   hisingen:0.47,ullevi:0.39,sibylla:0.57,promenad:0.40,idalaskolan:0.31,lomma:0.25,
   karnan:0.39,kullaberg:0.40,ystad:0.36,soderslatt:0.61,
-  julmarknad:0.34,pepparkaksbyn:0.35,julgransodlingen:0.41,halmbocken:0.36};
+  julmarknad:0.34,pepparkaksbyn:0.35,julgransodlingen:0.41,halmbocken:0.36,postterminal:0.36};
 const stageFuel=()=>FUEL_MUL[stage.id]||0.5;
 /** a surface's fuel factor for this kart. Rough ground that already slows you costs no extra
     a second on top: you pay in time, or, in a kart built for it, in fuel, never both */
