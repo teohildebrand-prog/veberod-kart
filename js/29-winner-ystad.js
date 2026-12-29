@@ -197,6 +197,7 @@ function hazardsYstad(H){
   GK.rollers.push({i,St,C,gate:true});
   H.push({id:'vipRepet',period:C.period,phase:C.phase,mesh:g,
     update(u){
+      u*=C.period;                                         /* seconds into the period */
       const pass=Math.floor((raceTime+C.phase)/C.period),side=pass%2?1:-1;
       const warn=u<C.warn,live=u>=C.warn&&u<C.warn+C.up;
       const rise=warn?u/C.warn:live?1:Math.max(0,1-(u-C.warn-C.up)/.4);

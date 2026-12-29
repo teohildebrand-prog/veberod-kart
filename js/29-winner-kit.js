@@ -393,6 +393,7 @@ function gkRoller(H,cfg){
   let tick=0;
   H.push({id:C.id,period:C.period,phase:C.phase,mesh,
     update(u,dt){
+      u*=C.period;                                         /* hazU hands over the fraction of the period; the timings are seconds */
       const warn=u<C.warn,live=u>=C.warn&&u<C.warn+C.cross,v=clamp((u-C.warn)/C.cross,0,1);
       /* alternate the direction every pass, so neither side is always safe (alt:false keeps one way) */
       const pass=Math.floor((raceTime+C.phase)/C.period),dir=C.dir*(C.alt===false||pass%2===0?1:-1);
@@ -458,6 +459,7 @@ function gkStrike(H,cfg){
   let rang=-1;
   H.push({id:C.id,period:C.period,phase:C.phase,mesh:bolt,
     update(u,dt){
+      u*=C.period;                                         /* seconds into the period */
       const pass=Math.floor((raceTime+C.phase)/C.period),lat=C.lats[((pass%C.lats.length)+C.lats.length)%C.lats.length];
       const q=mainPt(C.i,lat),warn=u<C.warn,live=u>=C.warn&&u<C.warn+C.time;
       ring.position.set(q.x,q.y+.08,q.z);disc.position.set(q.x,q.y+.07,q.z);bolt.position.set(q.x,q.y,q.z);
