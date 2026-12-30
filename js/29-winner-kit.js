@@ -378,7 +378,7 @@ function gkChime(v){
 
 /* one moving hazard, used on every track: something big rolls straight across the road */
 /** cfg: {id,i (main sample),R (radius),mesh,period,phase,warn,cross (seconds across),span (lat each
-    side),dir (+1 left to right),push,slow,say,lane:false} */
+    side),dir (+1 left to right),push,slow,say,lane:false,air (stays at the road's height beyond its edge)} */
 function gkRoller(H,cfg){
   const C=Object.assign({period:8,phase:0,warn:1.2,cross:2.4,span:HW+8,dir:1,push:7,slow:.35,hop:3},cfg);
   const i=C.i,mesh=C.mesh;world.add(mesh);
@@ -399,7 +399,7 @@ function gkRoller(H,cfg){
       const pass=Math.floor((raceTime+C.phase)/C.period),dir=C.dir*(C.alt===false||pass%2===0?1:-1);
       const lat=dir*lerp(-C.span,C.span,v);
       const q=mainPt(i,clamp(lat,-HW-6,HW+6));
-      const y=Math.abs(lat)<HW+1?q.y:meshY(q.x,q.z);
+      const y=Math.abs(lat)<HW+1||C.air?q.y:meshY(q.x,q.z);      /* air:true stays at the road's height, off a sky road too */
       mesh.visible=warn||live;
       mesh.position.set(q.x,y+C.R*(C.ride||1),q.z);
       mesh.rotation.set(0,q.yaw+Math.PI/2*(C.face||1),0);
