@@ -492,6 +492,7 @@ function meshY(x,z){
   let h=meshMain(x,z);
   if(stage.ground==='sea')return h;
   for(const R of ALTS){                         /* the fields settle onto the farm lanes */
+    if(R.sky)continue;                          /* a lane up in the air leaves the ground where it is */
     const j=nearestAltAll(R,x,z),f=altFwd(R,j,x,z);
     if((j===0&&f<0)||(j===R.n-1&&f>0))continue;
     const lat=Math.abs(altLat(R,j,x,z));
@@ -648,7 +649,7 @@ function buildRoad(st){
     }
   }else world.add(new THREE.Mesh(ribbon(-HW,HW,0,7,ROADSTEP),psMat({map:roadTex(st.road)})));
   if(st.verge==='glow'){                             /* the rainbow-road bit */
-    const band=['#1e3f8c','#1f7fbf','#3fc9c0','#e8c33a','#f08a3c','#d8465e','#7a4fb5'];
+    const band=st.glow||['#1e3f8c','#1f7fbf','#3fc9c0','#e8c33a','#f08a3c','#d8465e','#7a4fb5'];   /* a stage may bring its own bands */
     const gl=pixTex(4,56,(g)=>{
       for(let i=0;i<56;i++){
         g.fillStyle=band[Math.floor(i/56*band.length)%band.length];
