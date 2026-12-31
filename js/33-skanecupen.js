@@ -8,7 +8,11 @@ const CUP_ROLE={veberod:'Blandat underlag och de första genvägarna.',lund:'Pre
   trollhattan:'Motorkraft, backar och bränsleplanering.',avenyn:'Fart på raksträckorna och disciplin vid inbromsning.',
   hisingen:'Grov mark och kontroll i sladden.',ullevi:'Start, kurvor och omkörningar, allt på en gång.',
   karnan:'Neon, ett mynt som rullar och trappan som genväg.',kullaberg:'Boostplattor, blixtar och ett valv att skjuta upp.',
-  ystad:'Kisthopp, VIP-repet och färjan genom dockan.',soderslatt:'Uppför rännan, sicksack ner, silverkulor och JACKPOTT.'};
+  ystad:'Kisthopp, VIP-repet och färjan genom dockan.',soderslatt:'Uppför rännan, sicksack ner, silverkulor och JACKPOTT.',
+  julmarknad:'Kullersten, stånd och en snöboll som rullar.',pepparkaksbyn:'Isvägen, glasyr och ett pepparkakshjärta på vift.',
+  julgransodlingen:'Djupsnö mellan granraderna och en gran som rullar.',halmbocken:'Gränden förbi bocken och en halmbal på torget.',
+  postterminal:'Rullbandet genom sorteringen och paket på drift.',luciataget:'Tunneln under åsen och tåget vid övergången.',
+  farmorbritta:'Höet i ladan och garnnystanet på gården.',sladrutten:'Högt över taken, Mjölkvägen och Tomtefars renar.'};
 /* No cup runs longer than four rounds. Skånecupen and Sommarcupen are the home cups, no champion.
    LEGO Racers' shape: three cups of four with a champion each, the same three mirrored and
    in reverse order once won, then Finalen: Rosengård, then Raket-Rune's own circuit. */
@@ -32,7 +36,12 @@ const CUPS=[
    blurb:'The Avenue, the docks on the wrong side of the river and a stadium final. Hamnkranen guards the harbour and drops containers.'},
   /* the gacha tour (js/29-winner-*.js): open from the start like the west, its boxes are loot boxes */
   {id:'winner',name:'SKÅNE 99999!! WINNER CUP',short:'99999!!',rounds:['karnan','kullaberg','ystad','soderslatt'],champ:'salla',
-   blurb:'Skåne as a mobile-game ad: a jackpot castle, a legendary headland, a loot-box harbour and a pachinko board the size of the plain. Every box is a loot box, and Sälla-San sets the odds.'}];
+   blurb:'Skåne as a mobile-game ad: a jackpot castle, a legendary headland, a loot-box harbour and a pachinko board the size of the plain. Every box is a loot box, and Sälla-San sets the odds.'},
+  /* the Christmas tour (js/29-jul-*.js, Teo's split 2026-12-31): open from the start, every box is a Christmas box */
+  {id:'advent',name:'ADVENTSCUPEN',short:'ADVENT',rounds:['julmarknad','pepparkaksbyn','julgransodlingen','halmbocken'],
+   blurb:'Four Advent Sundays: the castle Christmas market, the gingerbread village, the tree farm and the square with the straw goat.'},
+  {id:'julafton',name:'JULAFTONSCUPEN',short:'JULAFTON',rounds:['postterminal','luciataget','farmorbritta','sladrutten'],
+   blurb:'Christmas Eve, from the tomte\u2019s sorting depot and the Lucia train to Farmor Britta\u2019s farm and the sleigh path in the sky over Veberöd.'}];
 /* the three championships that invite you to Finalen */
 const FINAL_CUPS=['osterlen','kust','vild'];
 const cupDef=c=>CUPS.find(C=>C.id===((c&&c.cup)||'skane'))||CUPS[0];
