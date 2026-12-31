@@ -219,6 +219,16 @@ def every_cup(page):
     expect(page.evaluate("mirrorOpen(cupDef({cup:'sommar'}))"), 'Sommarcupen gets SPEGELCUPEN once a cup is finished')
 
 
+def jul_cups(page):
+    # a fresh save: both Christmas cups are open from the start, four rounds each, no champion yet
+    for cup, name, rounds in (('advent', 'Adventscupen', ['julmarknad', 'pepparkaksbyn', 'julgransodlingen', 'halmbocken']),
+                              ('julafton', 'Julaftonscupen', ['postterminal', 'luciataget', 'farmorbritta', 'sladrutten'])):
+        expect(page.evaluate(f"cupOpen(cupDef({{cup:'{cup}'}}))"), f'{name} open from the start')
+        expect(page.evaluate(f"cupDef({{cup:'{cup}'}}).rounds.every(id=>STAGES.find(s=>s.id===id).event==='jul'&&!!CUP_ROLE[id])"),
+               f'{name}: every round is a Christmas track with a role line')
+        home_cup(page, cup, name, rounds, cup + '_normal')
+
+
 def main():
     httpd = serve()
     page_name = sys.argv[1] if len(sys.argv) > 1 else 'index.html'
@@ -235,6 +245,7 @@ def main():
         run(browser, url, save(None, WON), every_cup)
         run(browser, url, save(None, {}), west_cups)
         run(browser, url, save(None, {}), winner_cup)
+        run(browser, url, save(None, {}), jul_cups)
         browser.close()
     httpd.shutdown()
     if expect.failed:
